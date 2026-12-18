@@ -1,0 +1,9 @@
+# Tested on Kaggle Notebook (Python 3.13, single T4/P100 GPU).
+# Exact versions of the original run were not recorded; installs from PyPI:
+torch
+numpy
+pandas
+pyarrow
+scikit-learn
+lightgbm
+matplotlib

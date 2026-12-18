@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# local data and generated artifacts (large / re-creatable)
+data/*.csv
+session_data/
+results/preds/
+analysis/
+
+# keep small tabular artifacts if you want them versioned: remove the lines below
+# !results/metrics.csv
+# !results/feature_importance_lgbm.csv
