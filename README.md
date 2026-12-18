@@ -12,7 +12,7 @@ We answer it with an order-controlled ablation (real time / shuffle / reverse / 
 
 ---
 
-## 🔬 Environment Setup
+## Environment Setup
 
 The code was run on a Kaggle Notebook (single NVIDIA T4/P100 GPU) with Python 3.13 and Kaggle's preinstalled stack. Exact package versions of that run were not recorded; the required packages are:
 
@@ -30,7 +30,7 @@ pip install -r requirements.txt
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### 1. Data
 
@@ -76,7 +76,7 @@ All paths can be overridden with environment variables (`EVENTS_CSV`, `SESSION_D
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```text
 mlproject/
@@ -92,7 +92,7 @@ mlproject/
 
 ---
 
-## 📊 Main Results
+## Main Results
 
 Time-based test split (57,407 sessions), mean over seeds {42, 2024, 7}. PR-AUC uses one-vs-rest average precision; the random baselines equal the class priors (transaction 2.51%, addtocart 4.22%).
 
@@ -122,7 +122,7 @@ Key observations (full tables and figures are written to `analysis/`):
 
 ---
 
-## 🧪 Protocol at a Glance
+## Protocol at a Glance
 
 - **Sessions.** Same `visitorid`, new session when the gap to the previous event is > 30 minutes. 1,761,675 sessions in total; 382,712 have length >= 2 and form the sample. Prefix length: median 1, p90 5, p99 18 (truncated to 30 for the sequence models).
 - **Label / input.** Label = type of the last event in the session (`view=0`, `addtocart=1`, `transaction=2`); input = all earlier events of the session (prefix). No future event enters any feature.
