@@ -79,7 +79,7 @@ All paths can be overridden with environment variables (`EVENTS_CSV`, `SESSION_D
 ## 📁 Repository Structure
 
 ```text
-retailrocket-session-next-action/
+mlproject/
 ├── README.md
 ├── requirements.txt
 ├── step1_prepare.py          # sessions, labels, 21 features, sequences, splits
@@ -144,7 +144,7 @@ If you find this code useful, please cite the report / repository:
   title  = {Session-level Next-Action Prediction on Retailrocket: Order Ablation, Cost-Sensitive Evaluation and a Simple Blend},
   year   = {2026},
   note   = {Machine Learning course project, GitHub repository},
-  howpublished = {\url{https://github.com/<your-id>/retailrocket-session-next-action}}
+  howpublished = {\url{https://github.com/Maluruscyaneus/mlproject}}
 }
 ```
 
