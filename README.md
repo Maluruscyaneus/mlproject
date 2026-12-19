@@ -59,7 +59,7 @@ python step2_models.py
 ```
 
 - Trains M0 (majority), M1 (LogisticRegression / LightGBM), M2 (GRU / mean-pool bag) and M3 (GRU-shuffle / GRU-reverse), each with 3 seeds, plus one random-split control.
-- Outputs to `results/`: `metrics.csv`, `feature_importance_lgbm.csv`, `preds/<tag>.npz`.
+- Outputs to `results/`: `metrics.csv`, `feature_importance_lgbm.csv`, `training_log.csv` (per-epoch loss / validation score), `preds/<tag>.npz`.
 - About 5 min on one T4/P100 (13 sequence runs of ~20 s each: 12 main runs + 1 random-split control, plus LightGBM/LogReg).
 
 ### 4. Analysis and figures (`step3_analysis.py`)
@@ -100,6 +100,7 @@ mlproject/
 │   ├── README.md
 │   ├── metrics.csv           # all metrics (split x subset x seed x model)
 │   ├── feature_importance_lgbm.csv
+│   ├── training_log.csv      # per-epoch train loss / val score (step2)
 │   ├── capacity_metrics.csv  # step2b capacity check
 │   └── preds/*.npz           # 19 test-probability files used by step3
 ├── analysis/

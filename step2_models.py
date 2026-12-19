@@ -262,6 +262,7 @@ def train_seq(order, mode, split_col, seed, tag_suffix=""):
     opt = torch.optim.Adam(model.parameters(), lr=1e-3)
     best, best_state, bad = -1.0, None, 0
     t0 = time.time()
+    hist = []
     for ep in range(EPOCHS):
         model.train()
         perm = rng.permutation(tr_rows)
@@ -282,6 +283,7 @@ def train_seq(order, mode, split_col, seed, tag_suffix=""):
         else:
             bad += 1
         print(f"  {order}/{mode} {split_col} seed{seed} ep{ep} loss={tot/len(perm):.4f} val_score={score:.4f}")
+        hist.append((ep, tot / len(perm), score))
         if bad >= PATIENCE:
             break
     model.load_state_dict(best_state)
@@ -293,6 +295,14 @@ def train_seq(order, mode, split_col, seed, tag_suffix=""):
     save_preds(tag, d["y"].values[te_rows], p, d["pre_len"].values[te_rows])
     n_par = sum(p_.numel() for p_ in model.parameters())
     print(f"{tag}: best_val={best:.4f} time={dt:.1f}s params={n_par}")
+    # archive the per-epoch curve (used for the training-process analysis)
+    hpath = f"{OUT}/training_log.csv"
+    write_header = not os.path.exists(hpath)
+    with open(hpath, "a") as fh:
+        if write_header:
+            fh.write("order,mode,split,seed,epoch,train_loss,val_score\n")
+        for ep, ls, sc in hist:
+            fh.write(f"{order},{mode},{split_col},{seed},{ep},{ls:.4f},{sc:.4f}\n")
     return dt, n_par
 
 
