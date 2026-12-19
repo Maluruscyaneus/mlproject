@@ -93,7 +93,7 @@ mlproject/
 ├── requirements.txt
 ├── step1_prepare.py          # sessions, labels, 21 features, sequences, splits
 ├── step2_models.py           # M0/M1/M2/M3 + Blend inputs, metrics, preds
-├── step3_analysis.py         # tables t1-t6, figures fig1-fig5
+├── step3_analysis.py         # tables t1-t6, figures fig1-fig6
 ├── step2b_capacity.py        # capacity check (h128 / 2x64), 2-3 min
 ├── data/README.md            # where to put events.csv
 ├── results/README.md         # files produced by step2 / step3
@@ -112,8 +112,8 @@ Time-based test split (57,407 sessions), mean over seeds {42, 2024, 7}. PR-AUC u
 | M1 LogisticRegression | — | .4278 | .0871 | .5174 |
 | M1 LightGBM | — | .5486 | .1309 | .5406 |
 | M2 Bag (mean-pool) | none | .4280 ± .0086 | .1205 ± .0040 | .5504 ± .0025 |
-| M2 GRU | shuffle | .4029 ± .0235 | .1119 ± .0033 | .5395 ± .0009 |
-| M2 GRU | reverse | .4904 ± .0168 | .1183 ± .0095 | .5583 ± .0018 |
+| M3 GRU | shuffle | .4029 ± .0235 | .1119 ± .0033 | .5395 ± .0009 |
+| M3 GRU | reverse | .4904 ± .0168 | .1183 ± .0095 | .5583 ± .0018 |
 | M2 GRU | **time** | .5217 ± .0082 | .1254 ± .0055 | .5647 ± .0007 |
 | Blend (0.5 LightGBM + 0.5 GRU-time) | — | **.5730** | **.1455** | **.5844** |
 
