@@ -96,7 +96,8 @@ mlproject/
 ├── step3_analysis.py         # tables t1-t6, figures fig1-fig6
 ├── step2b_capacity.py        # capacity check (h128 / 2x64), 2-3 min
 ├── data/README.md            # where to put events.csv
-├── results/README.md         # files produced by step2 / step3
+├── results/README.md         # files produced by step2 / step3 / step2b
+├── results/capacity_metrics.csv  # capacity check results (step2b)
 └── assets/                   # figures used in this README
 ```
 
