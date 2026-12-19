@@ -72,7 +72,16 @@ python step3_analysis.py
 - Outputs to `analysis/`: `tables/t1_main.csv` ... `t6_error_profile.csv`, `figures/fig*.png`.
 - Under 1 min.
 
-All paths can be overridden with environment variables (`EVENTS_CSV`, `SESSION_DIR`, `RESULTS_DIR`, `ANALYSIS_DIR`, `SESSION_PARQUET`, `METRICS_CSV`, `PREDS_DIR`); the defaults are the paths shown above.
+### 5. Capacity check (`step2b_capacity.py`)
+
+```bash
+python step2b_capacity.py
+```
+
+- Re-trains GRU-time with hidden 128 (1 layer) and hidden 64 (2 layers), 3 seeds, same features / loss / early stopping / test sessions as step2; answers "is the GBDT advantage only because the GRU is small?" (no: .5310 / .5209 vs LightGBM .5486).
+- Outputs `results_capacity/capacity_metrics.csv`; about 2--3 min.
+
+All paths can be overridden with environment variables (`EVENTS_CSV`, `SESSION_DIR`, `RESULTS_DIR`, `ANALYSIS_DIR`, `SESSION_PARQUET`, `METRICS_CSV`, `PREDS_DIR`, `CAPACITY_DIR`); the defaults are the paths shown above.
 
 ---
 
@@ -85,6 +94,7 @@ mlproject/
 ├── step1_prepare.py          # sessions, labels, 21 features, sequences, splits
 ├── step2_models.py           # M0/M1/M2/M3 + Blend inputs, metrics, preds
 ├── step3_analysis.py         # tables t1-t6, figures fig1-fig5
+├── step2b_capacity.py        # capacity check (h128 / 2x64), 2-3 min
 ├── data/README.md            # where to put events.csv
 ├── results/README.md         # files produced by step2 / step3
 └── assets/                   # figures used in this README
@@ -115,7 +125,7 @@ Key observations (full tables and figures are written to `analysis/`):
 
 - **Order matters, and it is not capacity.** With the same GRU, embeddings, 21 tabular features, optimizer and seed, `time` beats `shuffle` by 29.5% relative (.5217 vs .4029); `shuffle` is even slightly below the unordered mean-pool bag (.4280). On the `pre_len >= 2` subset the gap is +31.2% (.5588 vs .4260).
 - **`reverse` sits in between** (.4904): reversing still keeps adjacent co-occurrences but loses direction/recency.
-- **A strong GBDT is still the best single model** on this task (LightGBM .5486 vs GRU-time .5217). This negative result is reported as is.
+- **A strong GBDT is still the best single model** on this task (LightGBM .5486 vs GRU-time .5217). This negative result is reported as is; a capacity check with hidden 128 or a 2-layer GRU still stays below it (transaction PR-AUC .5310 / .5209).
 - **The equal-weight blend** improves both classes over either single model (.5730 / .1455 / .5844); its weight curve is flat over w in [0.25, 0.70] for PR-AUC.
 - **Calibration and cost.** LightGBM is over-confident on addtocart (ECE .226); GRU-time gives .084. When a false alert is cheap relative to a missed purchase (cost ratio <= 0.2), GRU-time and Blend reach a lower normalized cost than LightGBM at the same cost ratio (e.g. 0.2606 / 0.2593 vs 0.3206 at r = 0.1).
 - **Strata.** 86.3% of test transaction positives have an addtocart earlier in the same session; missed transactions are short sessions without cart (13.7% of positives).
