@@ -14,7 +14,7 @@ We answer it with an order-controlled ablation (real time / shuffle / reverse / 
 
 ## Environment Setup
 
-The code was run on a Kaggle Notebook (single NVIDIA T4/P100 GPU) with Python 3.13 and Kaggle's preinstalled stack. Exact package versions of that run were not recorded; the required packages are:
+The code was run on a Kaggle Notebook (single NVIDIA T4/P100 GPU) with Python 3.13 and Kaggle's preinstalled stack. Exact versions of that run were not recorded; `requirements.txt` lists the required packages with conservative lower bounds.
 
 - `torch` (CUDA build; the code also falls back to CPU)
 - `numpy`
@@ -122,14 +122,22 @@ Time-based test split (57,407 sessions), mean over seeds {42, 2024, 7}. PR-AUC u
 
 <img src="assets/fig1_order.png" width="760" alt="Order ablation: PR-AUC of GRU-time / reverse / shuffle / mean-pool bag">
 
-Key observations (full tables and figures are written to `analysis/`):
+Key observations (figures below are re-plotted from the same values; running `step3_analysis.py` writes the original tables and figures to `analysis/`):
 
 - **Order matters, and it is not capacity.** With the same GRU, embeddings, 21 tabular features, optimizer and seed, `time` beats `shuffle` by 29.5% relative (.5217 vs .4029); `shuffle` is even slightly below the unordered mean-pool bag (.4280). On the `pre_len >= 2` subset the gap is +31.2% (.5588 vs .4260).
 - **`reverse` sits in between** (.4904): reversing still keeps adjacent co-occurrences but loses direction/recency.
 - **A strong GBDT is still the best single model** on this task (LightGBM .5486 vs GRU-time .5217). This negative result is reported as is; a capacity check with hidden 128 or a 2-layer GRU still stays below it (transaction PR-AUC .5310 / .5209).
 - **The equal-weight blend** improves both classes over either single model (.5730 / .1455 / .5844); its weight curve is flat over w in [0.25, 0.70] for PR-AUC.
+
+<img src="assets/fig6_blend.png" width="620" alt="Blend weight sensitivity: PR-AUC and macro-F1 as a function of the GRU weight">
+
 - **Calibration and cost.** LightGBM is over-confident on addtocart (ECE .226); GRU-time gives .084. When a false alert is cheap relative to a missed purchase (cost ratio <= 0.2), GRU-time and Blend reach a lower normalized cost than LightGBM at the same cost ratio (e.g. 0.2606 / 0.2593 vs 0.3206 at r = 0.1).
+
+<img src="assets/fig4_cost.png" width="620" alt="Normalized cost at the optimal threshold for cost ratios 1, 0.2, 0.1 and 0.05">
+
 - **Strata.** 86.3% of test transaction positives have an addtocart earlier in the same session; missed transactions are short sessions without cart (13.7% of positives).
+
+<img src="assets/fig2_subset.png" width="620" alt="Transaction PR-AUC by prefix length (pre_len = 1, 2, >= 3) for LightGBM, GRU-time, GRU-shuffle and Blend">
 
 ---
 

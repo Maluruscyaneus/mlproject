@@ -1,9 +1,10 @@
-# Tested on Kaggle Notebook (Python 3.13, single T4/P100 GPU).
-# Exact versions of the original run were not recorded; installs from PyPI:
-torch
-numpy
-pandas
-pyarrow
-scikit-learn
-lightgbm
-matplotlib
+# Original run: Kaggle Notebook, Python 3.13, single T4/P100 GPU.
+# Exact versions of that run were not recorded. The bounds below are the
+# minimum versions known to support the APIs used in the scripts.
+torch>=2.0
+numpy>=1.24
+pandas>=2.0
+pyarrow>=12.0
+scikit-learn>=1.3
+lightgbm>=4.0
+matplotlib>=3.7
