@@ -1,0 +1,3 @@
+group,n,pre_len_mean,pre_len_median,has_cart_rate,last_ev_cart_rate,mean_hist_gap,pre_dur_median
+missed_tx,378,3.97,2.0,0.598,0.307,1652.7,2.22
+hit_tx,1065,5.1,3.0,0.957,0.708,1905.33,3.97

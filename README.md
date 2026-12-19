@@ -96,9 +96,16 @@ mlproject/
 ├── step3_analysis.py         # tables t1-t6, figures fig1-fig6
 ├── step2b_capacity.py        # capacity check (h128 / 2x64), 2-3 min
 ├── data/README.md            # where to put events.csv
-├── results/README.md         # files produced by step2 / step3 / step2b
-├── results/capacity_metrics.csv  # capacity check results (step2b)
-└── assets/                   # figures used in this README
+├── results/
+│   ├── README.md
+│   ├── metrics.csv           # all metrics (split x subset x seed x model)
+│   ├── feature_importance_lgbm.csv
+│   ├── capacity_metrics.csv  # step2b capacity check
+│   └── preds/*.npz           # 19 test-probability files used by step3
+├── analysis/
+│   ├── tables/               # t1_main.csv ... t6_error_profile.csv
+│   └── figures/              # fig1_order_ablation.png ... fig6_time_vs_rand.png
+└── assets/                   # figures embedded in this README
 ```
 
 ---
@@ -122,7 +129,7 @@ Time-based test split (57,407 sessions), mean over seeds {42, 2024, 7}. PR-AUC u
 
 <img src="assets/fig1_order.png" width="760" alt="Order ablation: PR-AUC of GRU-time / reverse / shuffle / mean-pool bag">
 
-Key observations (figures below are re-plotted from the same values; running `step3_analysis.py` writes the original tables and figures to `analysis/`):
+Key observations (the `analysis/` folder in this repository holds the tables and figures written by `step3_analysis.py`; the images embedded below are re-plotted versions of the same values):
 
 - **Order matters, and it is not capacity.** With the same GRU, embeddings, 21 tabular features, optimizer and seed, `time` beats `shuffle` by 29.5% relative (.5217 vs .4029); `shuffle` is even slightly below the unordered mean-pool bag (.4280). On the `pre_len >= 2` subset the gap is +31.2% (.5588 vs .4260).
 - **`reverse` sits in between** (.4904): reversing still keeps adjacent co-occurrences but loses direction/recency.
